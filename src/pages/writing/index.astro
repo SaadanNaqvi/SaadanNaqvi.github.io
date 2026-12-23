@@ -1,0 +1,36 @@
+---
+import Plain from '../../layouts/Plain.astro'
+import { formatDate, getPosts } from '../../posts'
+
+const posts = await getPosts()
+---
+
+<Plain title="Writing | Saadan Naqvi" description="Posts by Saadan Naqvi about programming projects.">
+  <h1>Writing</h1>
+  {posts.length === 0 && <p>No posts yet.</p>}
+  <ul>
+    {
+      posts.map(({ id, data }) => (
+        <li>
+          <a href={`/writing/${id}/`}>{data.title}</a>
+          <time datetime={data.date.toISOString()}>{data.draft ? 'Draft' : formatDate(data.date)}</time>
+        </li>
+      ))
+    }
+  </ul>
+</Plain>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 24px;
+    padding: 8px 0;
+  }
+</style>

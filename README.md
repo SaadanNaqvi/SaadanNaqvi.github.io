@@ -1,16 +1,18 @@
-# React + Vite
+# saadannaqvi.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio and blog, built with [Astro](https://astro.build).
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # local site, shows drafts
+npm test         # checks the homepage simulation
+npm run deploy   # builds and pushes to the gh-pages branch
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Writing a post
 
-## React Compiler
+Add a Markdown file to `src/content/writing`. The file name becomes the address. `first-post.md` shows the format. Posts with `draft: true` only appear in `npm run dev`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Editing projects
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The project list is in `src/projects.ts`.

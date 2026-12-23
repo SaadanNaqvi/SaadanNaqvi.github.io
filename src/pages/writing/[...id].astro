@@ -1,0 +1,60 @@
+---
+import { render } from 'astro:content'
+import Plain from '../../layouts/Plain.astro'
+import { formatDate, getPosts } from '../../posts'
+
+export const getStaticPaths = async () =>
+  (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }))
+
+const { post } = Astro.props
+const { Content } = await render(post)
+---
+
+<Plain title={`${post.data.title} | Saadan Naqvi`} description={post.data.description}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    <div class="prose"><Content /></div>
+  </article>
+</Plain>
+
+<style is:global>
+  .prose {
+    margin-top: 40px;
+    overflow-wrap: break-word;
+  }
+  .prose h2 {
+    margin: 48px 0 12px;
+    font-size: 21px;
+  }
+  .prose h3 {
+    margin: 36px 0 8px;
+    font-size: 17px;
+  }
+  .prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 32px 0;
+  }
+  .prose code {
+    font: 0.88em/1.6 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  }
+  .prose :not(pre) > code {
+    padding: 2px 5px;
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+  .prose pre {
+    margin: 28px 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    background: #f6f6f6 !important;
+    border-radius: 4px;
+  }
+  .prose blockquote {
+    margin: 28px 0;
+    padding: 0 24px;
+    color: #555;
+  }
+</style>

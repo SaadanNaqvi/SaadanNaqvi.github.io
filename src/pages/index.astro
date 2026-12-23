@@ -1,0 +1,379 @@
+---
+import Base from '../layouts/Base.astro'
+import { formatDate, getPosts } from '../posts'
+import { projects } from '../projects'
+
+const posts = (await getPosts()).slice(0, 3)
+const background = [
+  {
+    when: 'Mar 2025 to now',
+    what: 'University of Adelaide',
+    note: 'Electrical and Electronic Engineering, with Mathematics and Computer Science.',
+  },
+  {
+    when: 'Feb 2025 to now',
+    what: 'Tutor, Pre-Uni New College',
+    note: 'I teach maths, English and science to students in years 7 to 12.',
+  },
+  {
+    when: 'Oct 2025 to now',
+    what: 'Sponsorships, Adelaide Competitive Programming Club',
+    note: 'I look after sponsors and help run ICPC and regional contests.',
+  },
+  {
+    when: 'Jul to Oct 2025',
+    what: 'Electrical engineer, Adelaide Rover Team',
+    note: 'I routed PCBs for the chassis lighting team.',
+  },
+  {
+    when: 'Apr 2025',
+    what: '4th place, university datathon',
+    note: 'An 18 hour machine learning contest run by the Society of Quantitative Analysis and Data.',
+  },
+]
+---
+
+<Base
+  title="Saadan Naqvi"
+  description="Saadan Naqvi is an engineering and computer science student in Adelaide who builds fast software in C++ and Rust."
+  font="Host+Grotesk"
+  themeColor="#0a0a0b"
+>
+  <section class="hero">
+    <canvas id="orbit" role="img" aria-label="Gravity simulation of particles orbiting a central mass"></canvas>
+    <header>
+      <a class="name" href="/">Saadan Naqvi</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="/writing/">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <div class="intro">
+      <h1>I write fast code and check that it is.</h1>
+      <div>
+        <p>This is running in your browser. Every particle pulls on every other one, and so does your cursor or finger.</p>
+        <button id="toggle" type="button" hidden>Pause</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <p class="about">
+      I'm a student at the University of Adelaide, studying electrical engineering alongside maths and computer
+      science. Most of what I build is in C++ and Rust. I also compete in programming contests and help run the club
+      that hosts them.
+    </p>
+
+    <section id="work">
+      <h2>Work</h2>
+      {
+        projects.map((p) => (
+          <details>
+            <summary>
+              <h3>{p.name}</h3>
+              <span class="summary">{p.summary}</span>
+              <span class="meta">{p.meta}</span>
+            </summary>
+            <div class="more">
+              <p>{p.details}</p>
+              {p.code && <a href={p.code}>{p.name} on GitHub</a>}
+            </div>
+          </details>
+        ))
+      }
+    </section>
+
+    <section class="split">
+      <h2>Background</h2>
+      <ul>
+        {
+          background.map((b) => (
+            <li>
+              <h3>{b.what}</h3>
+              <p>{b.note}</p>
+              <p class="when">{b.when}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="split">
+      <h2>Writing</h2>
+      <ul>
+        {posts.length === 0 && <li><p>No posts yet.</p></li>}
+        {
+          posts.map(({ id, data }) => (
+            <li>
+              <h3><a href={`/writing/${id}/`}>{data.title}</a></h3>
+              <p class="when">{data.draft ? 'Draft' : formatDate(data.date)}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <a class="email" href="mailto:saadanaqvi07@gmail.com">saadanaqvi07@gmail.com</a>
+    <nav>
+      <a href="https://github.com/SaadanNaqvi">GitHub</a>
+      <a href="https://www.linkedin.com/in/saadan-naqvi/">LinkedIn</a>
+    </nav>
+  </footer>
+</Base>
+
+<script>
+  import { startOrbit } from '../scripts/orbit.js'
+  startOrbit(document.getElementById('orbit'), document.getElementById('toggle'))
+</script>
+
+<style is:global>
+  body {
+    --accent: #ffb374;
+    --soft: #c4c2bd;
+    --dim: #a5a39e;
+    --line: #2c2c30;
+    --edge: clamp(20px, 4vw, 56px);
+    margin: 0;
+    background: #0a0a0b;
+    color: #f2f1ee;
+    color-scheme: dark;
+    font: 17px/1.5 'Host Grotesk', sans-serif;
+  }
+</style>
+
+<style>
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  ul {
+    margin: 0;
+    padding: 0;
+    font-weight: 500;
+  }
+  p {
+    font-weight: 400;
+  }
+  ul {
+    list-style: none;
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+  }
+  header a,
+  footer nav a {
+    padding: 10px 0;
+  }
+
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: min(100svh, 900px);
+    overflow: hidden;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  header {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 32px;
+    padding: 24px var(--edge);
+  }
+  .name {
+    font-weight: 600;
+  }
+  .intro {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 var(--edge) 44px;
+  }
+  h1 {
+    max-width: 9.8em;
+    font-size: clamp(40px, 6.4vw, 92px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .intro p {
+    max-width: 300px;
+    font-size: 15px;
+    color: var(--soft);
+  }
+  button {
+    margin-top: 14px;
+    padding: 10px 16px;
+    border: 1px solid var(--dim);
+    border-radius: 6px;
+    background: #0a0a0b;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  main {
+    padding: 96px var(--edge) 0;
+  }
+  .about {
+    max-width: 760px;
+    font-size: clamp(22px, 2.5vw, 32px);
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+  }
+  section[id],
+  .split {
+    margin-top: 112px;
+  }
+  h2 {
+    font-size: 17px;
+    color: var(--dim);
+  }
+  #work h2 {
+    margin-bottom: 28px;
+  }
+
+  details {
+    border-top: 1px solid var(--line);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  summary,
+  .more {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 170px;
+    gap: 4px 32px;
+  }
+  summary {
+    align-items: baseline;
+    padding: 26px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary h3 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    transition: color 0.15s;
+  }
+  summary:hover h3,
+  details[open] h3 {
+    color: var(--accent);
+  }
+  .summary {
+    text-wrap: balance;
+    color: var(--soft);
+  }
+  .meta {
+    color: var(--dim);
+  }
+  .meta::after {
+    content: '+';
+    float: right;
+    color: #f2f1ee;
+  }
+  details[open] .meta::after {
+    content: '\2212';
+  }
+  .more {
+    padding-bottom: 32px;
+  }
+  .more > * {
+    grid-column: 2;
+  }
+  .more a {
+    justify-self: start;
+    padding: 10px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 170px;
+    gap: 28px 32px;
+  }
+  .split ul {
+    display: grid;
+    gap: 32px;
+  }
+  .split h3 {
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .split p {
+    color: var(--soft);
+  }
+  .split .when {
+    font-size: 15px;
+    color: var(--dim);
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-top: 128px;
+    padding: 40px var(--edge);
+    border-top: 1px solid var(--line);
+  }
+  .email {
+    font-size: clamp(20px, 2.6vw, 32px);
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 760px) {
+    summary,
+    .more,
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .more > * {
+      grid-column: 1;
+    }
+    main {
+      padding-top: 72px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary h3 {
+      transition: none;
+    }
+  }
+</style>
